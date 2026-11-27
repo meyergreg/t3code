@@ -13041,5 +13041,8 @@
   "95435f0b59cb2193": "Prévia de áudio",
   "4a12506938295127": "Informe primeiro {field}.",
   "5807c08e225c6b3d": "Baixar",
-  "0d50b5bfe7151ece": "Não foi possível baixar o arquivo"
+  "0d50b5bfe7151ece": "Não foi possível baixar o arquivo",
+  "c94d6ef37d49f11a": "Enviar esta mensagem?\n\n{prompt}",
+  "0980674e69d501f1": "Não foi possível enviar a mensagem",
+  "038668fbd41390d0": "Shift+clique para editar antes de enviar"
 }

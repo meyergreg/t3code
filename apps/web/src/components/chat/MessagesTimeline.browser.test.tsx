@@ -2982,3 +2982,69 @@ it("keeps concurrent approvals actionable outside collapsed work and restores se
     .element(screen.getByRole("button", { name: "Open the current tab", exact: true }))
     .toBeVisible();
 });
+
+describe("MessagesTimeline next actions", () => {
+  const runId = RunId.make("actions-run");
+  const reply = (text: string, streaming = false): Entry => ({
+    ...(message(text, { role: "assistant", runId, streaming }, "actions-reply") as Extract<
+      Entry,
+      { kind: "message" }
+    >),
+    projectedItem: v2Item("assistant_message", {
+      id: "actions-reply",
+      runId,
+      phase: "final_answer",
+    }),
+  });
+  const actionsBlock =
+    '```t3-actions\n[{"label":"Lancer les tests","action":{"kind":"prompt","prompt":"Lance les tests."}},{"label":"Plus tard","action":{"kind":"prompt","prompt":"On verra plus tard."}}]\n```';
+  const finished = { runId, status: "completed", startedAt: CREATED_AT, completedAt: CREATED_AT };
+
+  it("shows the reply's actions as buttons and sends the clicked one", async () => {
+    const sent: string[] = [];
+    const inserted: string[] = [];
+    await using screen = await renderTimeline(
+      [reply(`Je propose de lancer les tests.\n\n${actionsBlock}`)],
+      {
+        latestRun: finished as never,
+        onSendAppMessage: async (text) => void sent.push(text),
+        onInsertComposerText: (text) => void inserted.push(text),
+      },
+    );
+    await vi.waitFor(() => expect(screen.buttons("Lancer les tests")).toHaveLength(1));
+    expect(screen.text()).not.toContain("t3-actions");
+    expect(screen.text()).not.toContain('"kind"');
+    await act(async () => {
+      screen
+        .button("Plus tard")
+        .dispatchEvent(new MouseEvent("click", { bubbles: true, shiftKey: true }));
+    });
+    expect(inserted).toEqual(["On verra plus tard."]);
+    expect(sent).toEqual([]);
+    await click(screen.button("Lancer les tests"));
+    expect(sent).toEqual(["Lance les tests."]);
+    expect(screen.button("Lancer les tests").getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("disables prompt actions once a newer run has started", async () => {
+    await using screen = await renderTimeline([reply(`Texte.\n\n${actionsBlock}`)], {
+      latestRun: { ...finished, runId: RunId.make("newer-run") } as never,
+      onSendAppMessage: async () => {},
+    });
+    await vi.waitFor(() => expect(screen.buttons("Lancer les tests")).toHaveLength(1));
+    expect(screen.button("Lancer les tests").hasAttribute("disabled")).toBe(true);
+  });
+
+  it("hides a block that is still streaming", async () => {
+    await using screen = await renderTimeline(
+      [reply('Texte.\n\n```t3-actions\n[{"label":"Lan', true)],
+      {
+        isWorking: true,
+        latestRun: { ...finished, status: "running", completedAt: null } as never,
+      },
+    );
+    await vi.waitFor(() => expect(screen.text()).toContain("Texte."));
+    expect(screen.text()).not.toContain("t3-actions");
+    expect(screen.buttons("Lan")).toHaveLength(0);
+  });
+});

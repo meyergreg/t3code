@@ -13049,5 +13049,8 @@
   "95435f0b59cb2193": "Audio preview",
   "4a12506938295127": "Enter the {field} first.",
   "5807c08e225c6b3d": "Download",
-  "0d50b5bfe7151ece": "Could not download file"
+  "0d50b5bfe7151ece": "Could not download file",
+  "c94d6ef37d49f11a": "Send this message?\n\n{prompt}",
+  "0980674e69d501f1": "Could not send the message",
+  "038668fbd41390d0": "Shift+click to edit before sending"
 }

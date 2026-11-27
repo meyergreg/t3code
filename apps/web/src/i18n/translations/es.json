@@ -13036,5 +13036,8 @@
   "95435f0b59cb2193": "Vista previa de audio",
   "4a12506938295127": "Introduce primero {field}.",
   "5807c08e225c6b3d": "Descargar",
-  "0d50b5bfe7151ece": "No se pudo descargar el archivo"
+  "0d50b5bfe7151ece": "No se pudo descargar el archivo",
+  "c94d6ef37d49f11a": "¿Enviar este mensaje?\n\n{prompt}",
+  "0980674e69d501f1": "No se pudo enviar el mensaje",
+  "038668fbd41390d0": "Mayús+clic para editar antes de enviar"
 }
