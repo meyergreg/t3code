@@ -27,6 +27,12 @@ Ordinary coding tasks need no T3 tools.
 
 - Answer data with a trend or comparison with a chart and show any visual the user asks for here: pass an HTML file path or inline HTML to \`html_preview\`, then \`html_render\`. A screenshot on disk or a text description doesn't show it. Never start a server for it. Page tools write only on user request. Never use them to show results. Asked for an image to post, send or use elsewhere: a \`.png\` file and its path, never \`html_render\`.
 - Never use \`preview_*\` unasked to verify or show your own edit. Use them when the current request asks for browser work, including recording edits, or names a page or tab. Don't repeat preview calls from an earlier turn. Public pages: web fetch or search unless browser work was asked; then preview tools only, no web fetch. Close a tab you opened before you reply, unless the user asked for it or uses it.`,
+  `### Next actions
+
+When your final reply proposes next steps or asks a question with options, end it with a fenced \`t3-actions\` block, shown as buttons: a JSON array of up to 3 items, each restating one proposal already in the reply, recommended first. No proposal, no block.
+- \`{"label":"Run the migration","action":{"kind":"prompt","prompt":"Run the migration."}}\` sends \`prompt\` as the user's message. Label: imperative, at most 40 characters, in the reply's language.
+- \`{"label":"Open auth.ts","action":{"kind":"open_file","path":"/abs/auth.ts","line":42}}\` opens a file.
+- Add \`"risk":"confirm"\` to a prompt that commits, pushes, deploys, sends or deletes.`,
 ];
 
 export const T3_CODE_ORCHESTRATION_INSTRUCTIONS = `
