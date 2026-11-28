@@ -13055,5 +13055,10 @@
   "facd4046612f64fa": "Vor der Wahl messen",
   "d54cd153f6e13f09": "Weitere Aktionen",
   "43fd8c52df0fac97": "{count, plural, one {{count} Projektidee} other {{count} Projektideen}}",
-  "3555b21c6010059f": "Idee verwerfen: {label}"
+  "3555b21c6010059f": "Idee verwerfen: {label}",
+  "19efc7429322ca01": "Empfehlungen werden vorbereitet…",
+  "b223c8d071d332cf": "Unter einer langen Antwort ohne Schaltflächen Claude Haiku um drei nächste Schritte bitten. Jede neu angezeigte Antwort sendet ihren Text an Claude und zählt zu deiner Nutzung.",
+  "6347d070971a467d": "Empfohlene nächste Schritte zurücksetzen",
+  "9e68358a0a31e252": "Empfohlene nächste Schritte",
+  "9e29abfe90bbce35": "cta schaltflächen empfehlungen vorschläge claude haiku kosten"
 }

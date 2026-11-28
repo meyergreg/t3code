@@ -4118,6 +4118,7 @@ export const ORCHESTRATION_V2_WS_METHODS = {
   getThreadFamily: "orchestration.getThreadFamily",
   getThreadTitles: "orchestration.getThreadTitles",
   listProjectIdeas: "orchestration.listProjectIdeas",
+  suggestNextActions: "orchestration.suggestNextActions",
   getThreadLinkMetadata: "orchestration.getThreadLinkMetadata",
   getWorktreeThreadIds: "orchestration.getWorktreeThreadIds",
   getOlderSettledThreads: "orchestration.getOlderSettledThreads",
@@ -4286,6 +4287,24 @@ export const OrchestrationV2ProjectIdeas = Schema.Struct({
   ),
 });
 export type OrchestrationV2ProjectIdeas = typeof OrchestrationV2ProjectIdeas.Type;
+
+export const OrchestrationV2SuggestNextActionsInput = Schema.Struct({
+  threadId: ThreadId,
+  messageId: MessageId,
+});
+
+/** Next steps the server wrote for a reply that ended without its own. */
+export const OrchestrationV2NextActionSuggestions = Schema.Struct({
+  actions: Schema.Array(
+    Schema.Struct({
+      label: Schema.String,
+      prompt: Schema.String,
+      tier: Schema.Literals(["consolidate", "close", "innovate"]),
+      confirm: Schema.Boolean,
+    }),
+  ),
+});
+export type OrchestrationV2NextActionSuggestions = typeof OrchestrationV2NextActionSuggestions.Type;
 
 export const OrchestrationV2ThreadLinkMetadata = Schema.Struct({
   title: Schema.String,
@@ -4825,6 +4844,10 @@ export const OrchestrationV2RpcSchemas = {
   listProjectIdeas: {
     input: OrchestrationV2ListProjectIdeasInput,
     output: OrchestrationV2ProjectIdeas,
+  },
+  suggestNextActions: {
+    input: OrchestrationV2SuggestNextActionsInput,
+    output: OrchestrationV2NextActionSuggestions,
   },
   getThreadLinkMetadata: {
     input: OrchestrationV2GetThreadTitlesInput,

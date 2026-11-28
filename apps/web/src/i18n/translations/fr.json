@@ -13055,5 +13055,10 @@
   "facd4046612f64fa": "Mesurer avant de choisir",
   "d54cd153f6e13f09": "Plus d’actions",
   "43fd8c52df0fac97": "{count, plural, one {{count} idée pour le projet} other {{count} idées pour le projet}}",
-  "3555b21c6010059f": "Écarter l’idée : {label}"
+  "3555b21c6010059f": "Écarter l’idée : {label}",
+  "19efc7429322ca01": "Préparation des recommandations…",
+  "b223c8d071d332cf": "Sous une longue réponse sans boutons, demander trois prochaines étapes à Claude Haiku. Chaque nouvelle réponse affichée envoie son texte à Claude et compte dans votre utilisation.",
+  "6347d070971a467d": "Réinitialiser les prochaines étapes recommandées",
+  "9e68358a0a31e252": "Prochaines étapes recommandées",
+  "9e29abfe90bbce35": "cta boutons recommandations suggestions claude haiku coût"
 }

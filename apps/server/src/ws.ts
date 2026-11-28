@@ -110,6 +110,7 @@ import {
   type PullRequestRef,
   WS_METHODS,
   WsRpcGroup,
+  ProviderInstanceId,
 } from "@t3tools/contracts";
 import {
   HttpRouter,
@@ -186,6 +187,7 @@ import { dedupeSnapshotBodies } from "@t3tools/shared/orchestrationV2DedupedBodi
 import * as ProjectStore from "./orchestration-v2/ProjectStore.ts";
 import * as ThreadSearch from "./orchestration-v2/ThreadSearch.ts";
 import { listProjectIdeas } from "./orchestration-v2/ProjectIdeas.ts";
+import { makeNextActionSuggestions } from "./textGeneration/NextActionSuggestions.ts";
 import * as OrchestrationEventStore from "./persistence/OrchestrationEventStore.ts";
 import { userFacingDispatchErrorMessage } from "./orchestration-v2/UserFacingErrors.ts";
 import * as ProviderRegistry from "./provider/ProviderRegistry.ts";
@@ -1456,6 +1458,9 @@ export const subscribeOrchestrationV2Shell = Effect.fn("ws.orchestrationV2.subsc
   },
 );
 
+// One cache for the process: every viewer of a reply shares its call.
+const suggestNextActions = makeNextActionSuggestions();
+
 export const layerWsRpc = (
   currentSession: EnvironmentAuth.AuthenticatedSession,
   clientAnalyticsProps: Readonly<Record<string, unknown>>,
@@ -2195,6 +2200,25 @@ export const layerWsRpc = (
               (cause) =>
                 new OrchestrationV2GetShellSnapshotError({
                   message: "Failed to load project ideas",
+                  cause,
+                }),
+            ),
+          ),
+        [ORCHESTRATION_V2_WS_METHODS.suggestNextActions]: (input) =>
+          providerInstances.getInstance(ProviderInstanceId.make("claudeAgent")).pipe(
+            Effect.flatMap((instance) =>
+              suggestNextActions({
+                sql,
+                generate: instance?.textGeneration.generateNextActions,
+                threadId: input.threadId,
+                messageId: input.messageId,
+                cwd: config.cwd,
+              }),
+            ),
+            Effect.mapError(
+              (cause) =>
+                new OrchestrationV2GetShellSnapshotError({
+                  message: "Failed to suggest next actions",
                   cause,
                 }),
             ),

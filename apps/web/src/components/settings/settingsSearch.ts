@@ -403,6 +403,12 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("reasoning effort thinking bars graph word label level composer")],
   },
   {
+    id: "suggested-next-actions",
+    title: msg("Recommended next steps"),
+    to: "/settings/appearance",
+    searchTerms: [msg("cta buttons recommendations suggestions claude haiku cost")],
+  },
+  {
     id: "math-rendering",
     title: msg("Render math"),
     to: "/settings/appearance",

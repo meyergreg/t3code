@@ -232,6 +232,13 @@ export function createOrchestrationEnvironmentAtoms<R, E>(
       completeWhen: (result) => result.complete !== false,
       idleTtlMs: 0,
     }),
+    // A reply never changes once finished, so its suggestions are asked for once.
+    nextActionSuggestions: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:orchestration:next-action-suggestions",
+      tag: ORCHESTRATION_V2_WS_METHODS.suggestNextActions,
+      staleTimeMs: Number.POSITIVE_INFINITY,
+      idleTtlMs: 30 * 60_000,
+    }),
     projectIdeas: createEnvironmentRpcQueryAtomFamily(runtime, {
       label: "environment-data:orchestration:project-ideas",
       tag: ORCHESTRATION_V2_WS_METHODS.listProjectIdeas,

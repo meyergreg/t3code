@@ -13063,5 +13063,10 @@
   "facd4046612f64fa": "Measure before choosing",
   "d54cd153f6e13f09": "More actions",
   "43fd8c52df0fac97": "{count, plural, one {{count} project idea} other {{count} project ideas}}",
-  "3555b21c6010059f": "Dismiss idea: {label}"
+  "3555b21c6010059f": "Dismiss idea: {label}",
+  "19efc7429322ca01": "Preparing recommendations…",
+  "b223c8d071d332cf": "Under a long reply with no buttons, ask Claude Haiku for three next steps. Each new reply you view sends its text to Claude and counts toward your usage.",
+  "6347d070971a467d": "Reset recommended next steps to default",
+  "9e68358a0a31e252": "Recommended next steps",
+  "9e29abfe90bbce35": "cta buttons recommendations suggestions claude haiku cost"
 }

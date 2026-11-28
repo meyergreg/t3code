@@ -1,3 +1,4 @@
+import type { MessageId } from "@t3tools/contracts";
 import type { NextAction } from "@t3tools/shared/nextActions";
 import { workspaceRelativeFilePath } from "@t3tools/shared/path";
 import { useGT } from "gt-react";
@@ -13,10 +14,14 @@ import {
 import { use, useState, type MouseEvent } from "react";
 
 import { requestConfirmDialog } from "../../confirmDialog";
+import { useClientSettings } from "../../hooks/useSettings";
 import { useRightPanelStore } from "../../rightPanelStore";
+import { orchestrationEnvironment } from "../../state/orchestration";
+import { useEnvironmentQuery } from "../../state/query";
 import { Button } from "../ui/button";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { toastManager } from "../ui/toast";
+import { HiddenThreadContext } from "./backgroundThread";
 import { TimelineRowActivityCtx, TimelineRowCtx } from "./timelineRowContext";
 
 // Sent to the agent, so it stays English.
@@ -40,6 +45,9 @@ const TIER_STYLE = {
   innovate: { variant: "idea-outline", Icon: LightbulbIcon },
 } as const;
 
+// The server applies the same floor; asking below it would only cost a round trip.
+const SUGGESTION_MIN_CHARS = 600;
+
 const nextActionKey = (action: NextAction): string =>
   action.action.kind === "prompt"
     ? `prompt:${action.label}:${action.action.prompt}`
@@ -54,10 +62,14 @@ export function NextActionsBar({
   actions,
   runId,
   finalReply,
+  messageId,
+  replyLength,
 }: {
   actions: ReadonlyArray<NextAction>;
   runId: string | null;
   finalReply: boolean;
+  messageId: MessageId;
+  replyLength: number;
 }) {
   const ctx = use(TimelineRowCtx);
   // Read here, not in the row, so only replies that can show buttons follow activity changes.
@@ -103,6 +115,33 @@ export function NextActionsBar({
     }
   };
 
+  // Only a thread on screen asks: each new answer costs a model call.
+  const enabled = useClientSettings((settings) => settings.suggestedNextActions);
+  const hidden = use(HiddenThreadContext);
+  const suggests =
+    enabled &&
+    !hidden &&
+    finalReply &&
+    current &&
+    actions.length === 0 &&
+    replyLength >= SUGGESTION_MIN_CHARS &&
+    ctx.threadRef !== null &&
+    ctx.onSendAppMessage !== undefined;
+  const suggestions = useEnvironmentQuery(
+    suggests && ctx.threadRef
+      ? orchestrationEnvironment.nextActionSuggestions({
+          environmentId: ctx.threadRef.environmentId,
+          input: { threadId: ctx.threadRef.threadId, messageId },
+        })
+      : null,
+  );
+  const suggested: ReadonlyArray<NextAction> = (suggestions.data?.actions ?? []).map((action) => ({
+    label: action.label,
+    action: { kind: "prompt", prompt: action.prompt },
+    tier: action.tier,
+    ...(action.confirm ? { risk: "confirm" as const } : {}),
+  }));
+
   const proof: NextAction | null =
     finalReply && current && runId === provableRunId && ctx.onSendAppMessage
       ? {
@@ -132,7 +171,7 @@ export function NextActionsBar({
           standing(gt("Measure before choosing"), "measure", "innovate"),
         ]
       : [];
-  const shown = [...actions, ...(proof ? [proof] : []), ...more];
+  const shown = [...actions, ...suggested, ...(proof ? [proof] : []), ...more];
   if (shown.length === 0 && !offersMore) return null;
 
   return (
@@ -176,6 +215,11 @@ export function NextActionsBar({
           </SharedTooltipTrigger>
         );
       })}
+      {suggestions.isPending ? (
+        <span className="self-center px-1 text-muted-foreground text-xs">
+          {gt("Preparing recommendations…")}
+        </span>
+      ) : null}
       {offersMore ? (
         <Button
           type="button"

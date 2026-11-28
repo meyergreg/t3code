@@ -2203,6 +2203,15 @@ const WsOrchestrationV2ListProjectIdeasRpc = Rpc.make(
   },
 );
 
+const WsOrchestrationV2SuggestNextActionsRpc = Rpc.make(
+  ORCHESTRATION_V2_WS_METHODS.suggestNextActions,
+  {
+    payload: OrchestrationV2RpcSchemas.suggestNextActions.input,
+    success: OrchestrationV2RpcSchemas.suggestNextActions.output,
+    error: Schema.Union([OrchestrationV2GetShellSnapshotError, EnvironmentAuthorizationError]),
+  },
+);
+
 const WsOrchestrationV2GetThreadLinkMetadataRpc = Rpc.make(
   ORCHESTRATION_V2_WS_METHODS.getThreadLinkMetadata,
   {
@@ -2759,6 +2768,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsOrchestrationV2GetThreadFamilyRpc,
   WsOrchestrationV2GetThreadTitlesRpc,
   WsOrchestrationV2ListProjectIdeasRpc,
+  WsOrchestrationV2SuggestNextActionsRpc,
   WsOrchestrationV2GetThreadLinkMetadataRpc,
   WsOrchestrationV2GetWorktreeThreadIdsRpc,
   WsOrchestrationV2GetOlderSettledThreadsRpc,

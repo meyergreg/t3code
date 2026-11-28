@@ -13055,5 +13055,10 @@
   "facd4046612f64fa": "Medir antes de escolher",
   "d54cd153f6e13f09": "Mais ações",
   "43fd8c52df0fac97": "{count, plural, one {{count} ideia do projeto} other {{count} ideias do projeto}}",
-  "3555b21c6010059f": "Descartar ideia: {label}"
+  "3555b21c6010059f": "Descartar ideia: {label}",
+  "19efc7429322ca01": "Preparando recomendações…",
+  "b223c8d071d332cf": "Sob uma resposta longa sem botões, pedir ao Claude Haiku três próximos passos. Cada nova resposta exibida envia o texto ao Claude e conta no seu uso.",
+  "6347d070971a467d": "Redefinir próximos passos recomendados",
+  "9e68358a0a31e252": "Próximos passos recomendados",
+  "9e29abfe90bbce35": "cta botões recomendações sugestões claude haiku custo"
 }

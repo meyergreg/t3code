@@ -9,6 +9,7 @@ import type { ProviderTextGeneration } from "./textGeneration.ts";
 import {
   buildBranchNamePrompt,
   buildCommitMessagePrompt,
+  buildNextActionsPrompt,
   buildPrContentPrompt,
   buildReviewGuidePrompt,
   buildThreadTitlePrompt,
@@ -115,6 +116,17 @@ export function fromRunner(name: string, run: Runner): ProviderTextGeneration {
     };
   });
 
+  const generateNextActions: NonNullable<ProviderTextGeneration["generateNextActions"]> = Effect.fn(
+    `${name}.generateNextActions`,
+  )(function* (input) {
+    return yield* run({
+      operation: "generateNextActions",
+      cwd: input.cwd,
+      modelSelection: input.modelSelection,
+      ...buildNextActionsPrompt({ reply: input.reply }),
+    });
+  });
+
   const generatePrContent: ProviderTextGeneration["generatePrContent"] = Effect.fn(
     `${name}.generatePrContent`,
   )(function* (input) {
@@ -206,6 +218,7 @@ export function fromRunner(name: string, run: Runner): ProviderTextGeneration {
     generatePrContent,
     generateBranchName,
     generateThreadTitle,
+    generateNextActions,
     generateReviewGuide,
     generateTranscriptionPostProcessing,
   } satisfies ProviderTextGeneration;

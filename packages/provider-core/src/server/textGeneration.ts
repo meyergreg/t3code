@@ -118,7 +118,28 @@ export interface TranscriptionPostProcessingResult {
   transcription: string;
 }
 
+export interface NextActionsGenerationInput {
+  cwd: string;
+  /** The agent's reply, without any action block. */
+  reply: string;
+  modelSelection: ModelSelection;
+}
+
+export interface NextActionsGenerationResult {
+  actions: ReadonlyArray<{
+    readonly label: string;
+    readonly prompt: string;
+    readonly tier: "consolidate" | "close" | "innovate";
+    readonly risk: "confirm" | "none";
+  }>;
+}
+
 export interface ProviderTextGeneration {
+  /** Absent on providers that do not suggest next steps. */
+  readonly generateNextActions?: (
+    input: NextActionsGenerationInput,
+  ) => Effect.Effect<NextActionsGenerationResult, TextGenerationError>;
+
   readonly generateTranscriptionPostProcessing: (
     input: TranscriptionPostProcessingInput,
   ) => Effect.Effect<TranscriptionPostProcessingResult, TextGenerationError>;

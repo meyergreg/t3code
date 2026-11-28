@@ -83,6 +83,8 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
             actions={nextActions.actions}
             runId={row.projectedItem?.item.runId ?? null}
             finalReply={row.showAssistantMeta && !streaming}
+            messageId={row.message.id}
+            replyLength={text.length}
           />
         ) : null}
         {!row.showAssistantMeta && row.projectedItem?.item.status === "interrupted" ? (

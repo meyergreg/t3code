@@ -384,6 +384,33 @@ export function AppearanceSettingsPanel() {
           }
         />
         <SettingsRow
+          {...searchableSetting("suggested-next-actions")}
+          description={gt(
+            "Under a long reply with no buttons, ask Claude Haiku for three next steps. Each new reply you view sends its text to Claude and counts toward your usage.",
+          )}
+          resetAction={
+            settings.suggestedNextActions !== DEFAULT_UNIFIED_SETTINGS.suggestedNextActions ? (
+              <SettingResetButton
+                ariaLabel={gt("Reset recommended next steps to default")}
+                onClick={() =>
+                  updateSettings({
+                    suggestedNextActions: DEFAULT_UNIFIED_SETTINGS.suggestedNextActions,
+                  })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.suggestedNextActions}
+              onCheckedChange={(checked) =>
+                updateSettings({ suggestedNextActions: Boolean(checked) })
+              }
+              aria-label={gt("Recommended next steps")}
+            />
+          }
+        />
+        <SettingsRow
           {...searchableSetting("math-rendering")}
           description={gt(
             "Typeset LaTeX math, such as $x^2$ or \\[x^2\\], in messages and Markdown previews. The composer keeps TeX source editable.",
