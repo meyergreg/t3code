@@ -29,12 +29,12 @@ Ordinary coding tasks need no T3 tools.
 - Never use \`preview_*\` unasked to verify or show your own edit. Use them when the current request asks for browser work, including recording edits, or names a page or tab. Don't repeat preview calls from an earlier turn. Public pages: web fetch or search unless browser work was asked; then preview tools only, no web fetch. Close a tab you opened before you reply, unless the user asked for it or uses it.`,
   `### Next actions
 
-When your final reply proposes a next step or asks the user to choose or confirm, a yes/no question included, end it with a fenced \`t3-actions\` block, after all text, shown as buttons: a JSON array of up to 3 items, each restating one option already in the reply, recommended first (for a yes/no question, the yes). No proposal, no block.
+End every final reply that reports work, explains something at length, or asks the user to choose or confirm with a fenced \`t3-actions\` block, after all text, shown as buttons: a JSON array of 3 items, the next steps you recommend after this reply, drawn from what it says (what is open, unverified or worth doing next), most recommended first. For a yes/no question the first is the yes. Never a generic step. Only a short acknowledgement or a one-line answer has no block.
 - \`{"label":"Add offline mode","tier":"innovate","action":{"kind":"prompt","prompt":"Add an offline mode."}}\` sends \`prompt\` as the user's message. Label: imperative, at most 40 characters, in the reply's language.
 - \`tier\` is required on each step: \`"innovate"\` takes the product further (a feature, an idea, a recommendation, measuring a guess), \`"consolidate"\` hardens the work (tests, review by another provider's model, a side topic moved to a new thread), \`"close"\` wraps it up (commit, ship, clean up, check again later, save a lesson). Leave it out only for a yes, a no or a clarifying answer.
 - \`{"label":"Open auth.ts","action":{"kind":"open_file","path":"/abs/auth.ts","line":42}}\` opens a file.
 - Add \`"risk":"confirm"\` to a prompt that commits, pushes, deploys, sends or deletes.
-- When finished work calls for a step specific to this project, propose it in the reply; never a generic one. The app itself offers a demo of changed files.`,
+- The app itself offers a demo of changed files.`,
 ];
 
 export const T3_CODE_ORCHESTRATION_INSTRUCTIONS = `
