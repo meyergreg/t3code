@@ -13044,5 +13044,16 @@
   "0d50b5bfe7151ece": "Impossible de télécharger le fichier",
   "c94d6ef37d49f11a": "Envoyer ce message ?\n\n{prompt}",
   "0980674e69d501f1": "Impossible d’envoyer le message",
-  "038668fbd41390d0": "Maj+clic pour modifier avant d’envoyer"
+  "038668fbd41390d0": "Maj+clic pour modifier avant d’envoyer",
+  "1aa77203bf9163ae": "Me montrer que ça marche",
+  "327e564296e333b7": "Contre-avis",
+  "267056eea3f08e29": "Ouvrir un fil à part",
+  "af5b37f0af3b8ce5": "Où en était-on ?",
+  "b4804d9cba76acb7": "Me le redemander plus tard",
+  "b8008a02c33a4220": "Nettoyer derrière toi",
+  "2733b832c7eda6c8": "Retenir la leçon",
+  "facd4046612f64fa": "Mesurer avant de choisir",
+  "d54cd153f6e13f09": "Plus d’actions",
+  "43fd8c52df0fac97": "{count, plural, one {{count} idée pour le projet} other {{count} idées pour le projet}}",
+  "3555b21c6010059f": "Écarter l’idée : {label}"
 }

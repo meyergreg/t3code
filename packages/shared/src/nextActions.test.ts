@@ -20,6 +20,12 @@ describe("splitNextActions", () => {
     ]);
   });
 
+  it("keeps the tier of a step and rejects one it does not define", () => {
+    const tiered = { ...prompt("Relire"), tier: "consolidate" };
+    expect(parseNextActions(JSON.stringify([tiered]))).toEqual([tiered]);
+    expect(parseNextActions(JSON.stringify([{ ...prompt("Relire"), tier: "other" }]))).toBeNull();
+  });
+
   it("leaves messages without a block untouched", () => {
     const text = "Rien à proposer.\n\n```ts\nconst a = 1;\n```";
     expect(splitNextActions(text, false)).toEqual({ text, actions: [] });

@@ -13044,5 +13044,16 @@
   "0d50b5bfe7151ece": "Datei konnte nicht heruntergeladen werden",
   "c94d6ef37d49f11a": "Diese Nachricht senden?\n\n{prompt}",
   "0980674e69d501f1": "Die Nachricht konnte nicht gesendet werden",
-  "038668fbd41390d0": "Umschalt+Klick, um vor dem Senden zu bearbeiten"
+  "038668fbd41390d0": "Umschalt+Klick, um vor dem Senden zu bearbeiten",
+  "1aa77203bf9163ae": "Zeig mir, dass es funktioniert",
+  "327e564296e333b7": "Zweitmeinung",
+  "267056eea3f08e29": "Nebenthread öffnen",
+  "af5b37f0af3b8ce5": "Wo waren wir?",
+  "b4804d9cba76acb7": "Später erneut fragen",
+  "b8008a02c33a4220": "Hinter dir aufräumen",
+  "2733b832c7eda6c8": "Lektion festhalten",
+  "facd4046612f64fa": "Vor der Wahl messen",
+  "d54cd153f6e13f09": "Weitere Aktionen",
+  "43fd8c52df0fac97": "{count, plural, one {{count} Projektidee} other {{count} Projektideen}}",
+  "3555b21c6010059f": "Idee verwerfen: {label}"
 }

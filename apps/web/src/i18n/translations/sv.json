@@ -13051,5 +13051,16 @@
   "0d50b5bfe7151ece": "Det gick inte att ladda ned filen",
   "c94d6ef37d49f11a": "Skicka det här meddelandet?\n\n{prompt}",
   "0980674e69d501f1": "Det gick inte att skicka meddelandet",
-  "038668fbd41390d0": "Skift+klicka för att redigera innan du skickar"
+  "038668fbd41390d0": "Skift+klicka för att redigera innan du skickar",
+  "1aa77203bf9163ae": "Visa att det fungerar",
+  "327e564296e333b7": "Second opinion",
+  "267056eea3f08e29": "Öppna en sidotråd",
+  "af5b37f0af3b8ce5": "Var var vi?",
+  "b4804d9cba76acb7": "Fråga mig igen senare",
+  "b8008a02c33a4220": "Städa efter dig",
+  "2733b832c7eda6c8": "Spara lärdomen",
+  "facd4046612f64fa": "Mät före valet",
+  "d54cd153f6e13f09": "Fler åtgärder",
+  "43fd8c52df0fac97": "{count, plural, one {{count} projektidé} other {{count} projektidéer}}",
+  "3555b21c6010059f": "Avfärda idé: {label}"
 }

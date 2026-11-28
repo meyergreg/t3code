@@ -1219,6 +1219,13 @@ const ConversationTimeline = memo(function ConversationTimeline({
     providerStartingLabel,
     providerStarting,
     latestRunId: latestRun?.runId ?? null,
+    provableRunId:
+      latestRun?.status === "completed" &&
+      turnDiffSummaries.some(
+        (summary) => summary.runId === latestRun.runId && summary.files.length > 0,
+      )
+        ? latestRun.runId
+        : null,
     liveAnswerPreview:
       isWorking && toolCallVisibility === "zen" ? liveAnswerPreview(timelineEntries) : null,
   };

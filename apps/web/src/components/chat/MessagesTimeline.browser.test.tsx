@@ -3047,4 +3047,42 @@ describe("MessagesTimeline next actions", () => {
     expect(screen.text()).not.toContain("t3-actions");
     expect(screen.buttons("Lan")).toHaveLength(0);
   });
+
+  it("asks for proof only after a completed run that changed files", async () => {
+    const sent: string[] = [];
+    const changed = {
+      runId,
+      checkpointTurnCount: 1,
+      completedAt: CREATED_AT,
+      files: [{ path: "a.ts", kind: "modified", additions: 1, deletions: 0 }],
+    };
+    await using screen = await renderTimeline([reply("C'est fait.")], {
+      latestRun: finished as never,
+      turnDiffSummaries: [changed as never],
+      onSendAppMessage: async (text) => void sent.push(text),
+    });
+    await vi.waitFor(() => expect(screen.buttons("Show me it works")).toHaveLength(1));
+    await click(screen.button("Show me it works"));
+    expect(sent).toEqual([expect.stringContaining("record a short video")]);
+
+    await using unchanged = await renderTimeline([reply("C'est fait.")], {
+      latestRun: finished as never,
+      onSendAppMessage: async () => {},
+    });
+    await vi.waitFor(() => expect(unchanged.text()).toContain("C'est fait."));
+    expect(unchanged.buttons("Show me it works")).toHaveLength(0);
+  });
+
+  it("reveals the standing actions on demand under the latest reply", async () => {
+    const sent: string[] = [];
+    await using screen = await renderTimeline([reply("C'est fait.")], {
+      latestRun: finished as never,
+      onSendAppMessage: async (text) => void sent.push(text),
+    });
+    await vi.waitFor(() => expect(screen.buttons("More actions")).toHaveLength(1));
+    expect(screen.buttons("Second opinion")).toHaveLength(0);
+    await click(screen.button("More actions"));
+    await click(screen.button("Second opinion"));
+    expect(sent).toEqual([expect.stringContaining("another provider")]);
+  });
 });

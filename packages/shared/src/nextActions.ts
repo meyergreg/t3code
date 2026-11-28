@@ -4,7 +4,7 @@ import * as Schema from "effect/Schema";
 /**
  * Next actions: an agent ends its reply with a ```t3-actions fenced block of at most three
  * buttons that restate what the reply already proposes. Clients hide the block and show the
- * buttons instead.
+ * buttons instead. A `tier` says what a step is for; an answer or a choice has none.
  */
 const NEXT_ACTIONS_FENCE = "t3-actions";
 const MAX_NEXT_ACTIONS = 3;
@@ -23,6 +23,7 @@ export const NextAction = Schema.Struct({
   label: Label,
   action: Schema.Union([PromptAction, OpenFileAction]),
   risk: Schema.optionalKey(Schema.Literal("confirm")),
+  tier: Schema.optionalKey(Schema.Literals(["consolidate", "close", "innovate"])),
 });
 export type NextAction = typeof NextAction.Type;
 

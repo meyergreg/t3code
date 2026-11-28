@@ -13039,5 +13039,16 @@
   "0d50b5bfe7151ece": "No se pudo descargar el archivo",
   "c94d6ef37d49f11a": "¿Enviar este mensaje?\n\n{prompt}",
   "0980674e69d501f1": "No se pudo enviar el mensaje",
-  "038668fbd41390d0": "Mayús+clic para editar antes de enviar"
+  "038668fbd41390d0": "Mayús+clic para editar antes de enviar",
+  "1aa77203bf9163ae": "Demuéstrame que funciona",
+  "327e564296e333b7": "Segunda opinión",
+  "267056eea3f08e29": "Abrir un hilo aparte",
+  "af5b37f0af3b8ce5": "¿Dónde íbamos?",
+  "b4804d9cba76acb7": "Pregúntame más tarde",
+  "b8008a02c33a4220": "Limpia lo que dejaste",
+  "2733b832c7eda6c8": "Guardar la lección",
+  "facd4046612f64fa": "Medir antes de elegir",
+  "d54cd153f6e13f09": "Más acciones",
+  "43fd8c52df0fac97": "{count, plural, one {{count} idea del proyecto} other {{count} ideas del proyecto}}",
+  "3555b21c6010059f": "Descartar idea: {label}"
 }

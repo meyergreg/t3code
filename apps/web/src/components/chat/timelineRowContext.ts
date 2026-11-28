@@ -120,6 +120,8 @@ export interface TimelineRowActivityState {
   providerStartingLabel: string | null;
   providerStarting: NonNullable<ThreadRunSummary["providerStarting"]> | null;
   latestRunId: RunId | null;
+  /** The latest run when it completed and changed files, so there is work to demonstrate. */
+  provableRunId: RunId | null;
   backgroundWorktreeSetup: WorktreeSetupSnapshot | null;
   liveAnswerPreview: string | null;
 }

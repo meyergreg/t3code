@@ -41,7 +41,7 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
   const messageText =
     text || (row.message.streaming || row.suppressEmptyResponse ? "" : gt("(empty response)"));
   const showNextActions =
-    nextActions.actions.length > 0 &&
+    (nextActions.actions.length > 0 || (row.showAssistantMeta && !streaming)) &&
     row.projectedItem !== undefined &&
     row.projectedItem.item.status !== "interrupted";
 
@@ -82,6 +82,7 @@ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind
           <NextActionsBar
             actions={nextActions.actions}
             runId={row.projectedItem?.item.runId ?? null}
+            finalReply={row.showAssistantMeta && !streaming}
           />
         ) : null}
         {!row.showAssistantMeta && row.projectedItem?.item.status === "interrupted" ? (
