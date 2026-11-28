@@ -3630,6 +3630,8 @@ export default function ChatView(props: ChatViewProps) {
                 ? { onOpenProjectSettings: handleOpenDraftProjectSettingsStable }
                 : {})}
               {...(threadFindEnabled ? { onFindInThread: openThreadFindStable } : {})}
+              onUseProjectIdea={insertComposerTextStable}
+              projectIdeasRevision={activeLatestRun?.completedAt ?? null}
             />
           </header>
         )}

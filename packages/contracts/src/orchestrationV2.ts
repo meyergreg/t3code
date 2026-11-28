@@ -4117,6 +4117,7 @@ export const ORCHESTRATION_V2_WS_METHODS = {
   getArchivedShellSnapshot: "orchestration.getArchivedShellSnapshot",
   getThreadFamily: "orchestration.getThreadFamily",
   getThreadTitles: "orchestration.getThreadTitles",
+  listProjectIdeas: "orchestration.listProjectIdeas",
   getThreadLinkMetadata: "orchestration.getThreadLinkMetadata",
   getWorktreeThreadIds: "orchestration.getWorktreeThreadIds",
   getOlderSettledThreads: "orchestration.getOlderSettledThreads",
@@ -4269,6 +4270,22 @@ export const OrchestrationV2GetThreadTitlesInput = Schema.Struct({
 
 /** Titles of the requested threads that exist, archived ones included. Deleted and unknown ids are absent. */
 export const OrchestrationV2ThreadTitles = Schema.Record(ThreadId, Schema.String);
+
+export const OrchestrationV2ListProjectIdeasInput = Schema.Struct({ projectId: ProjectId });
+
+/** `innovate` next actions proposed in a project's threads and not sent yet, newest first. */
+export const OrchestrationV2ProjectIdeas = Schema.Struct({
+  ideas: Schema.Array(
+    Schema.Struct({
+      threadId: ThreadId,
+      messageId: MessageId,
+      createdAt: IsoDateTime,
+      label: Schema.String,
+      prompt: Schema.String,
+    }),
+  ),
+});
+export type OrchestrationV2ProjectIdeas = typeof OrchestrationV2ProjectIdeas.Type;
 
 export const OrchestrationV2ThreadLinkMetadata = Schema.Struct({
   title: Schema.String,
@@ -4804,6 +4821,10 @@ export const OrchestrationV2RpcSchemas = {
   getThreadTitles: {
     input: OrchestrationV2GetThreadTitlesInput,
     output: OrchestrationV2ThreadTitles,
+  },
+  listProjectIdeas: {
+    input: OrchestrationV2ListProjectIdeasInput,
+    output: OrchestrationV2ProjectIdeas,
   },
   getThreadLinkMetadata: {
     input: OrchestrationV2GetThreadTitlesInput,

@@ -44,6 +44,7 @@ import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { useClientSettings } from "../../hooks/useSettings";
 import { GuestShareIndicator } from "./GuestShareControls";
+import { ProjectIdeasControl } from "./ProjectIdeasControl";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 interface ChatHeaderProps {
@@ -59,6 +60,10 @@ interface ChatHeaderProps {
   onNewThreadInProject: () => void;
   onOpenProjectSettings?: (() => void) | undefined;
   onFindInThread?: ((threadRef: ScopedThreadRef) => void) | undefined;
+  /** Puts a project idea's prompt in the composer. Absent hides the project's ideas. */
+  onUseProjectIdea?: ((prompt: string) => void) | undefined;
+  /** Changes when the thread's latest run settles, so the ideas are read again. */
+  projectIdeasRevision?: string | null | undefined;
 }
 
 function resolveRenameCommit(input: {
@@ -84,6 +89,8 @@ export const ChatHeader = memo(function ChatHeader({
   onNewThreadInProject,
   onOpenProjectSettings,
   onFindInThread,
+  onUseProjectIdea,
+  projectIdeasRevision,
 }: ChatHeaderProps) {
   const gt = useGT();
   const activeProjectName = activeProject?.isScratch ? gt("No project") : activeProject?.title;
@@ -409,6 +416,14 @@ export const ChatHeader = memo(function ChatHeader({
           ) : null}
         </WorkspaceBreadcrumbItem>
       </WorkspaceBreadcrumb>
+      {activeProject && !activeProject.isScratch && onUseProjectIdea ? (
+        <ProjectIdeasControl
+          key={`${activeThreadId}:${projectIdeasRevision ?? ""}`}
+          environmentId={activeProject.environmentId}
+          projectId={activeProject.id}
+          onUseIdea={onUseProjectIdea}
+        />
+      ) : null}
       {isServerThread ? <GuestShareIndicator threadRef={activeThreadRef} /> : null}
     </div>
   );

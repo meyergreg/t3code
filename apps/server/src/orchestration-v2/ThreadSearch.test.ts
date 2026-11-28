@@ -31,6 +31,7 @@ import { rebuildMessageSearch } from "./messageSearchIndex.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ProjectStore from "./ProjectStore.ts";
 import * as ThreadSearch from "./ThreadSearch.ts";
+import { listProjectIdeas } from "./ProjectIdeas.ts";
 
 const layerTest = Layer.mergeAll(
   ThreadSearch.layer,
@@ -1592,4 +1593,69 @@ it.effect("searches on the reader worker while the writer is busy", () =>
       );
     }).pipe(Effect.provide(layerFile));
   }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+);
+
+it.effect("lists a project's unsent innovate ideas, newest first", () =>
+  Effect.gen(function* () {
+    const projections = yield* ProjectionStore.ProjectionStoreV2;
+    const sql = yield* SqlClient.SqlClient;
+    const project = ProjectId.make("project:ideas");
+    const other = ProjectId.make("project:other-ideas");
+    const first = ThreadId.make("thread:ideas-first");
+    const second = ThreadId.make("thread:ideas-second");
+    const elsewhere = ThreadId.make("thread:ideas-elsewhere");
+    const reply = (...actions: ReadonlyArray<readonly [string, string, string?]>) =>
+      `Done.\n\n\`\`\`t3-actions\n${JSON.stringify(
+        actions.map(([label, prompt, tier]) => ({
+          label,
+          action: { kind: "prompt", prompt },
+          ...(tier ? { tier } : {}),
+        })),
+      )}\n\`\`\``;
+    yield* createProject(project);
+    yield* createProject(other);
+    yield* Effect.forEach(
+      [
+        thread(first, project),
+        thread(second, project),
+        thread(elsewhere, other),
+        message(
+          first,
+          "ideas-a",
+          "assistant",
+          reply(
+            ["Add a streak", "Add a daily streak.", "innovate"],
+            ["Run the tests", "Run the tests.", "consolidate"],
+            ["Share by link", "Add sharing by link.", "innovate"],
+          ),
+          { minute: 1 },
+        ),
+        message(second, "ideas-sent", "user", "Add sharing by link.", { minute: 2 }),
+        message(
+          second,
+          "ideas-b",
+          "assistant",
+          reply(["Offline mode", "Add an offline mode.", "innovate"]),
+          { minute: 3 },
+        ),
+        message(
+          elsewhere,
+          "ideas-c",
+          "assistant",
+          reply(["Other project", "Do something else.", "innovate"]),
+          { minute: 4 },
+        ),
+      ],
+      projections.apply,
+      { discard: true },
+    );
+    const { ideas } = yield* listProjectIdeas({ sql, projectId: project });
+    assert.deepEqual(
+      ideas.map((idea) => [idea.threadId, idea.label, idea.prompt]),
+      [
+        [second, "Offline mode", "Add an offline mode."],
+        [first, "Add a streak", "Add a daily streak."],
+      ],
+    );
+  }).pipe(Effect.provide(layerTest)),
 );
