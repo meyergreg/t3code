@@ -12996,5 +12996,9 @@
   "b223c8d071d332cf": "ボタンのない長い返信の下で、Claude Haiku に次のステップを 3 つ尋ねます。新しく表示した返信の本文は Claude に送られ、使用量に含まれます。",
   "6347d070971a467d": "おすすめの次のステップをリセット",
   "9e68358a0a31e252": "おすすめの次のステップ",
-  "9e29abfe90bbce35": "cta ボタン おすすめ 提案 claude haiku コスト"
+  "9e29abfe90bbce35": "cta ボタン おすすめ 提案 claude haiku コスト",
+  "4f0ce4ff36d91945": "Imported {count} saved passwords from {name}",
+  "24662279c2aeafe1": "{count} could not be decrypted.",
+  "89277aebda3a8464": "Could not import saved passwords from {name}",
+  "a63e15e72389344a": "Import saved passwords from"
 }

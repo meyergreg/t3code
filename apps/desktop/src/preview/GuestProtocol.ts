@@ -21,3 +21,7 @@ export const PASSKEY_BRIDGE_ARGUMENT = "--t3code-preview-passkey-bridge";
 export const ANNOTATION_VOICE_EVENT_CHANNEL = "preview:annotation-voice-event";
 export const ANNOTATION_VOICE_STATE_CHANNEL = "preview:annotation-voice-state";
 export const PRIMARY_PASTE_DISABLED_ARGUMENT = "--t3code-preview-primary-paste-disabled";
+// Saved-login autofill. The origin is never sent: the main process reads it from the sending frame.
+export const AUTOFILL_QUERY_CHANNEL = "preview:autofill-query";
+export const AUTOFILL_FILL_CHANNEL = "preview:autofill-fill";
+export const AUTOFILL_CAPTURE_CHANNEL = "preview:autofill-capture";

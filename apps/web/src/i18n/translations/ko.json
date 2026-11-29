@@ -12993,5 +12993,9 @@
   "b223c8d071d332cf": "버튼이 없는 긴 답변 아래에 Claude Haiku에게 다음 단계 세 가지를 요청합니다. 새로 보는 답변의 텍스트가 Claude로 전송되며 사용량에 포함됩니다.",
   "6347d070971a467d": "추천 다음 단계 재설정",
   "9e68358a0a31e252": "추천 다음 단계",
-  "9e29abfe90bbce35": "cta 버튼 추천 제안 claude haiku 비용"
+  "9e29abfe90bbce35": "cta 버튼 추천 제안 claude haiku 비용",
+  "4f0ce4ff36d91945": "Imported {count} saved passwords from {name}",
+  "24662279c2aeafe1": "{count} could not be decrypted.",
+  "89277aebda3a8464": "Could not import saved passwords from {name}",
+  "a63e15e72389344a": "Import saved passwords from"
 }

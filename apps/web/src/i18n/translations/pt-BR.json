@@ -13060,5 +13060,9 @@
   "b223c8d071d332cf": "Sob uma resposta longa sem botões, pedir ao Claude Haiku três próximos passos. Cada nova resposta exibida envia o texto ao Claude e conta no seu uso.",
   "6347d070971a467d": "Redefinir próximos passos recomendados",
   "9e68358a0a31e252": "Próximos passos recomendados",
-  "9e29abfe90bbce35": "cta botões recomendações sugestões claude haiku custo"
+  "9e29abfe90bbce35": "cta botões recomendações sugestões claude haiku custo",
+  "4f0ce4ff36d91945": "Imported {count} saved passwords from {name}",
+  "24662279c2aeafe1": "{count} could not be decrypted.",
+  "89277aebda3a8464": "Could not import saved passwords from {name}",
+  "a63e15e72389344a": "Import saved passwords from"
 }

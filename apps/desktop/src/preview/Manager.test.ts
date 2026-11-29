@@ -32,6 +32,7 @@ import * as ElectronWindow from "../electron/ElectronWindow.ts";
 import * as BrowserSession from "./BrowserSession.ts";
 import * as DesktopBrowserHost from "./DesktopBrowserHost.ts";
 import * as PreviewManager from "./Manager.ts";
+import * as PreviewAutofill from "./Autofill.ts";
 import * as PreviewPasskeys from "./Passkeys.ts";
 
 describe("fitPictureInPictureContentSize", () => {
@@ -249,6 +250,9 @@ const managerLayer = (platform: NodeJS.Platform = "darwin") =>
         installSessionHandlers: () => {},
         attachGuest: () => () => {},
       }),
+    ),
+    Layer.provideMerge(
+      Layer.mock(PreviewAutofill.PreviewAutofill)({ attachGuest: () => () => {} }),
     ),
     Layer.provideMerge(layerEnvironment),
     Layer.provideMerge(layerFileSystem),
@@ -695,6 +699,7 @@ describe("PreviewManager", () => {
                 installSessionHandlers: () => {},
                 attachGuest: () => () => {},
               }),
+              Layer.mock(PreviewAutofill.PreviewAutofill)({ attachGuest: () => () => {} }),
               Layer.mock(DesktopRendererHistory.DesktopRendererHistory)({}),
               Layer.succeed(HostProcess.Platform, "linux"),
             ),

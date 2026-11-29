@@ -127,7 +127,7 @@ export class BrowserImport extends Context.Service<
   }
 >()("@t3tools/desktop/preview/BrowserImport/BrowserImport") {}
 
-const unavailableReason = Effect.fn("BrowserImport.unavailableReason")(function* (
+export const unavailableReason = Effect.fn("BrowserImport.unavailableReason")(function* (
   definition: BrowserImportSourceDefinition,
   context: BrowserImportPathContext,
 ): Effect.fn.Return<
