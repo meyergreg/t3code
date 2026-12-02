@@ -22227,5 +22227,12 @@
   "9ed416604a3e6a5f": "La conversación sigue en el hilo. Los archivos se quedan en su carpeta actual.",
   "6837963e9a802a65": "Carpeta actual",
   "cf13d3cec58613fb": "Sin proyecto",
-  "dbdefddd97dbdbac": "Mover hilo"
+  "dbdefddd97dbdbac": "Mover hilo",
+  "b83346dfa5ca7631": "Simplified Technical English",
+  "ebb2d872966dce20": "Agents write in their usual style.",
+  "249af4f3d7c2656c": "Agents write 80% of the way to ASD-STE100: short sentences, one idea each, simple words, active voice, numbered steps. Replies stay in your language.",
+  "7aa50ecc90353fac": "The selected machines use different response styles.",
+  "cd1168a4cd12faf9": "Reset response style to default",
+  "5d327bf7d39ffc85": "Response style",
+  "2623d0096db59486": "reply writing simplified technical english ste100 asd plain language short sentences"
 }

@@ -809,6 +809,15 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("output token paragraph buffered wait turn legacy")],
   },
   {
+    id: "response-style",
+    title: msg("Response style"),
+    to: "/settings/threads",
+    scope: "environment-defaults",
+    searchTerms: [
+      msg("reply writing simplified technical english ste100 asd plain language short sentences"),
+    ],
+  },
+  {
     id: "hide-whitespace-changes",
     title: msg("Hide whitespace changes"),
     to: "/settings/diffs",

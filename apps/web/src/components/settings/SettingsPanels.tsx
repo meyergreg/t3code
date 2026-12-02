@@ -22,6 +22,7 @@ import {
   MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   MIN_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
   type ResponseStreamingMode,
+  ResponseStyle,
   type QuitConfirmationMode,
   SidebarProjectSortOrder,
   ScreenReaderAnnouncements,
@@ -143,6 +144,84 @@ const RESPONSE_STREAMING_MODE_DESCRIPTIONS: Record<ResponseStreamingMode, string
   turn: msg("Text appears once the agent finishes its turn."),
   paragraph: msg("Each paragraph or code block appears as soon as it is complete."),
 };
+
+const RESPONSE_STYLE_LABELS: Record<ResponseStyle, string> = {
+  default: msg("Default"),
+  ste100: msg("Simplified Technical English"),
+};
+
+const RESPONSE_STYLE_DESCRIPTIONS: Record<ResponseStyle, string> = {
+  default: msg("Agents write in their usual style."),
+  ste100: msg(
+    "Agents write 80% of the way to ASD-STE100: short sentences, one idea each, simple words, active voice, numbered steps. Replies stay in your language.",
+  ),
+};
+
+const isResponseStyle = Schema.is(ResponseStyle);
+
+function ResponseStyleRow() {
+  const messages = useMessages();
+  const setting = useSearchableSetting();
+  const gt = useGT();
+  const settings = useScopedSettings();
+  const updateSettings = useUpdateScopedSettings();
+  const { scope, connectedEnvironments } = useSettingsScope();
+  const mixed = useScopedSettingsMixed(["responseStyle"]);
+  if (
+    scope.kind === "project" ||
+    scope.kind === "checkout" ||
+    connectedEnvironments.length === 0 ||
+    connectedEnvironments.some(
+      (environment) => environment.serverConfig?.environment.capabilities.responseStyle !== true,
+    )
+  )
+    return null;
+  return (
+    <SettingsRow
+      serverScoped
+      settingKeys={["responseStyle"]}
+      {...setting("response-style")}
+      description={
+        mixed
+          ? gt`The selected machines use different response styles.`
+          : messages(RESPONSE_STYLE_DESCRIPTIONS[settings.responseStyle])
+      }
+      resetAction={
+        settings.responseStyle !== DEFAULT_UNIFIED_SETTINGS.responseStyle ? (
+          <SettingResetButton
+            ariaLabel={gt`Reset response style to default`}
+            onClick={() =>
+              updateSettings({ responseStyle: DEFAULT_UNIFIED_SETTINGS.responseStyle })
+            }
+          />
+        ) : null
+      }
+      control={
+        <Select
+          value={mixed ? null : settings.responseStyle}
+          onValueChange={(value) => {
+            if (isResponseStyle(value)) updateSettings({ responseStyle: value });
+          }}
+        >
+          <SelectTrigger size="sm" className="w-full sm:w-56" aria-label={gt`Response style`}>
+            <SelectValue>
+              {(value: ResponseStyle | null) =>
+                value === null ? gt`Mixed` : messages(RESPONSE_STYLE_LABELS[value])
+              }
+            </SelectValue>
+          </SelectTrigger>
+          <SelectPopup align="end" alignItemWithTrigger={false}>
+            {ResponseStyle.literals.map((value) => (
+              <SelectItem hideIndicator key={value} value={value}>
+                {messages(RESPONSE_STYLE_LABELS[value])}
+              </SelectItem>
+            ))}
+          </SelectPopup>
+        </Select>
+      }
+    />
+  );
+}
 
 const SIDEBAR_PROJECT_SORT_ORDER_LABELS: Record<SidebarProjectSortOrder, string> = {
   updated_at: msg("Last user message"),
@@ -605,6 +684,9 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.responseStreamingMode !== DEFAULT_UNIFIED_SETTINGS.responseStreamingMode
       ? [gt`Response streaming`]
       : []),
+    ...(settings.responseStyle !== DEFAULT_UNIFIED_SETTINGS.responseStyle
+      ? [gt`Response style`]
+      : []),
     ...(settings.enableProviderUpdateChecks !== DEFAULT_UNIFIED_SETTINGS.enableProviderUpdateChecks
       ? [gt`Provider update checks`]
       : []),
@@ -742,6 +824,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       snoozeLimitedThreads: DEFAULT_UNIFIED_SETTINGS.snoozeLimitedThreads,
       snoozePresets: DEFAULT_UNIFIED_SETTINGS.snoozePresets,
       responseStreamingMode: DEFAULT_UNIFIED_SETTINGS.responseStreamingMode,
+      responseStyle: DEFAULT_UNIFIED_SETTINGS.responseStyle,
       enableProviderUpdateChecks: DEFAULT_UNIFIED_SETTINGS.enableProviderUpdateChecks,
       continueThreadsAfterServerUpdate: DEFAULT_UNIFIED_SETTINGS.continueThreadsAfterServerUpdate,
       backgroundActivity: DEFAULT_UNIFIED_SETTINGS.backgroundActivity,
@@ -2262,6 +2345,7 @@ export function ThreadsSettingsPanel() {
             )
           }
         />
+        <ResponseStyleRow />
         <AdvancedSettings
           targetIds={[setting("thread-title-instructions").id, setting("response-streaming").id]}
         >

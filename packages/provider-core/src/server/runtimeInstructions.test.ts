@@ -4,6 +4,7 @@ import {
   AGENT_FEEDBACK_INSTRUCTIONS,
   buildRuntimeInstructions,
   PULL_REQUEST_LINKING_INSTRUCTIONS,
+  RESPONSE_STYLE_INSTRUCTIONS,
 } from "./runtimeInstructions.ts";
 
 describe("buildRuntimeInstructions", () => {
@@ -72,6 +73,18 @@ describe("buildRuntimeInstructions", () => {
         );
       }
     }
+  });
+
+  it("adds the STE100 style block only when the user picks it", () => {
+    const plain = buildRuntimeInstructions({ harness: "Codex" });
+    assert.strictEqual(
+      buildRuntimeInstructions({ harness: "Codex", responseStyle: "default" }),
+      plain,
+    );
+    assert.notInclude(plain, "ASD-STE100");
+    const styled = buildRuntimeInstructions({ harness: "Codex", responseStyle: "ste100" });
+    assert.isTrue(styled.endsWith(RESPONSE_STYLE_INSTRUCTIONS.ste100));
+    assert.include(styled, plain);
   });
 
   it("lists a multi-folder thread's folders and leaves single-folder text unchanged", () => {

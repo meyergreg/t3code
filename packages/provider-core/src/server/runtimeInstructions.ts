@@ -1,4 +1,4 @@
-import type { AgentFeedbackMode } from "@t3tools/contracts";
+import type { AgentFeedbackMode, ResponseStyle } from "@t3tools/contracts";
 
 import type { ProviderAdapterV2RuntimePolicy } from "./ProviderAdapter.ts";
 
@@ -8,6 +8,14 @@ export const AGENT_FEEDBACK_INSTRUCTIONS = {
   "on-request": "Use `t3_feedback` only when the user asks you to send T3 feedback.",
   auto: "`t3_feedback` reports are wanted and cheap. Send one, then continue, when a T3 tool or `t3` command fails or gives a wrong result, the user corrects how you use T3 Code, or a T3 capability you looked for is missing. Once per problem; also when the user asks. Only about T3 Code, never the user's code or other tools.",
 } satisfies Record<AgentFeedbackMode, string>;
+
+/** None for the default style, so users who never opt in pay no context for it. */
+export const RESPONSE_STYLE_INSTRUCTIONS = {
+  default: "",
+  ste100: `<response_style>
+Write replies 80% of the way to ASD-STE100 (Simplified Technical English), in the user's language: short sentences, one idea per sentence, simple words with one meaning, the same word for the same thing, active voice, procedures as numbered steps with one action each, and no filler. Keep code, commands, paths, error messages and quotes unchanged.
+</response_style>`,
+} satisfies Record<ResponseStyle, string>;
 
 /** Session-invariant; harnesses with a native system-prompt append can carry it once per session. */
 export const PULL_REQUEST_LINKING_INSTRUCTIONS = `<pull_request_linking>
@@ -19,6 +27,7 @@ If available, call link_issue for each issue you take on or file, even via CLI; 
 export function buildRuntimeInstructions(runtime: {
   readonly harness: string;
   readonly agentFeedback?: AgentFeedbackMode;
+  readonly responseStyle?: ResponseStyle;
   readonly model?: string | undefined;
   readonly modelName?: string | undefined;
   readonly reasoningEffort?: string | undefined;
@@ -44,7 +53,8 @@ export function buildRuntimeInstructions(runtime: {
     runtime.pullRequestLinking === false
       ? runtimeInfo
       : `${runtimeInfo}\n\n${PULL_REQUEST_LINKING_INSTRUCTIONS}`;
-  return [linked + feedback, ...(workspace === "" ? [] : [workspace])].join("\n\n");
+  const style = RESPONSE_STYLE_INSTRUCTIONS[runtime.responseStyle ?? "default"];
+  return [linked + feedback, ...[workspace, style].filter((part) => part !== "")].join("\n\n");
 }
 
 function toSingleLine(value: string): string {
