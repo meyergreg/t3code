@@ -20744,5 +20744,12 @@
   "9ed416604a3e6a5f": "对话记录会随对话保留，文件仍留在原文件夹中。",
   "6837963e9a802a65": "当前文件夹",
   "cf13d3cec58613fb": "无项目",
-  "dbdefddd97dbdbac": "移动会话"
+  "dbdefddd97dbdbac": "移动会话",
+  "b83346dfa5ca7631": "Simplified Technical English",
+  "ebb2d872966dce20": "Agents write in their usual style.",
+  "249af4f3d7c2656c": "Agents write 80% of the way to ASD-STE100: short sentences, one idea each, simple words, active voice, numbered steps. Replies stay in your language.",
+  "7aa50ecc90353fac": "The selected machines use different response styles.",
+  "cd1168a4cd12faf9": "Reset response style to default",
+  "5d327bf7d39ffc85": "Response style",
+  "2623d0096db59486": "reply writing simplified technical english ste100 asd plain language short sentences"
 }
