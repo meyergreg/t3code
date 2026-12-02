@@ -79,6 +79,7 @@ import type { MessageResolver } from "../../i18n/messages";
 
 import { useRightPanelStore } from "../../rightPanelStore";
 import { useOpenPrLink } from "../../lib/openPullRequestLink";
+import { threadColorTint } from "../../threadColors";
 import { useUiStateStore } from "../../uiStateStore";
 import { useThreadSelectionStore } from "../../threadSelectionStore";
 import { useNowMinute } from "../../hooks/useNowMinute";
@@ -829,6 +830,9 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   };
   const isRegeneratingTitle = thread.titleRegeneration != null;
   const localLastVisitedAt = useUiStateStore((state) => state.threadLastVisitedAtById[threadKey]);
+  const threadColor = useUiStateStore((state) => state.threadColorById[threadKey]);
+  const threadColorStyle =
+    threadColor === undefined ? undefined : { backgroundImage: threadColorTint(threadColor) };
   const lastVisitedAt = resolveThreadLastVisitedAt(thread.lastVisitedAt, localLastVisitedAt);
   const isSelected = useThreadSelectionStore((state) => state.selectedThreadKeys.has(threadKey));
   const openPrLink = useOpenPrLink();
@@ -1739,6 +1743,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               aria-current={accessibility.current}
               data-testid={inFolder ? "sidebar-row-folder" : "sidebar-row-slim"}
               aria-busy={isRegeneratingTitle || undefined}
+              style={threadColorStyle}
               className={cn(
                 rowSurfaceClassName,
                 multiline
@@ -1982,6 +1987,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             data-testid="sidebar-row-card"
             aria-busy={isRegeneratingTitle || undefined}
             className={rowSurfaceClassName}
+            style={threadColorStyle}
             onClick={handleClick}
             onPointerEnter={intentPrefetch.onPointerEnter}
             onPointerLeave={intentPrefetch.onPointerLeave}

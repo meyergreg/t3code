@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { buildThreadActionMenuItems, type ThreadActionMenuState } from "./threadActionMenu.logic";
+import {
+  buildThreadActionMenuItems,
+  threadActionRequiresOperate,
+  threadColorFromAction,
+  type ThreadActionMenuState,
+} from "./threadActionMenu.logic";
 
 const baseState: ThreadActionMenuState = {
   canOperate: true,
@@ -89,5 +94,21 @@ describe("buildThreadActionMenuItems", () => {
   it("disables only rename where no inline title editor exists", () => {
     const items = buildThreadActionMenuItems({ ...baseState, canRename: false });
     expect(items.filter((item) => item.disabled).map((item) => item.id)).toEqual(["rename"]);
+  });
+});
+
+describe("thread color menu", () => {
+  it("checks the current color, stays local, and maps ids back to colors", () => {
+    const color = buildThreadActionMenuItems({ ...baseState, color: "blue" }).find(
+      (item) => item.id === "color",
+    );
+    expect(color?.children?.filter((item) => item.checked).map((item) => item.id)).toEqual([
+      "color:blue",
+    ]);
+    expect(threadActionRequiresOperate("color:blue")).toBe(false);
+    expect(threadColorFromAction("color:blue")).toBe("blue");
+    expect(threadColorFromAction("color:none")).toBeNull();
+    expect(threadColorFromAction("color:teal")).toBeUndefined();
+    expect(threadColorFromAction("pin")).toBeUndefined();
   });
 });
