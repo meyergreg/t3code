@@ -38,6 +38,8 @@ export const BrowserImportFailureReason = Schema.Literals([
   "profileNotSaved",
   "profileLimitReached",
   "readFailed",
+  "passwordsUnsupported",
+  "vaultUnavailable",
 ]);
 export type BrowserImportFailureReason = typeof BrowserImportFailureReason.Type;
 
@@ -70,6 +72,12 @@ export const DesktopPreviewImportCookiesInputSchema = Schema.Struct({
   targetProfileId: BrowserProfileId,
 });
 
+/** Saved passwords go to one vault shared by every profile, so no target profile is named. */
+export const DesktopPreviewImportPasswordsInputSchema = Schema.Struct({
+  sourceId: BrowserImportSourceId,
+  sourceProfileDirectory: TrimmedNonEmptyString,
+});
+
 export const BrowserImportResult = Schema.Struct({
   imported: Schema.Int,
   skipped: Schema.Int,
@@ -99,4 +107,7 @@ export const BROWSER_IMPORT_FAILURE_COPY: Readonly<Record<BrowserImportFailureRe
   profileLimitReached:
     "You've reached the profile limit. Delete a profile or import into an existing one.",
   readFailed: "The browser's cookie database could not be read.",
+  passwordsUnsupported: "Importing saved passwords is only possible from Chromium-based browsers.",
+  vaultUnavailable:
+    "Saved passwords can't be stored securely on this machine. Unlock your system keychain, then retry.",
 };

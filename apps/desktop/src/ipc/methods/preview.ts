@@ -20,6 +20,7 @@ import {
   BrowserImportSource,
   DesktopPreviewClearDataInputSchema,
   DesktopPreviewImportCookiesInputSchema,
+  DesktopPreviewImportPasswordsInputSchema,
   DesktopPreviewCreateTabInputSchema,
   DesktopPreviewTabInputSchema,
   DesktopPreviewTunnelAccessResolutionInputSchema,
@@ -42,6 +43,7 @@ import * as NodeURL from "node:url";
 import * as DesktopEnvironment from "../../app/DesktopEnvironment.ts";
 import * as ElectronWindow from "../../electron/ElectronWindow.ts";
 import * as BrowserImport from "../../preview/BrowserImport/BrowserImport.ts";
+import * as BrowserPasswordImport from "../../preview/BrowserImport/BrowserPasswordImport.ts";
 import * as LoopbackTunnel from "../../preview/LoopbackTunnel.ts";
 import * as PreviewManager from "../../preview/Manager.ts";
 import { normalizeCaptureFailure } from "../../preview/captureErrors.ts";
@@ -457,6 +459,16 @@ export const importBrowserCookies = DesktopIpc.makeIpcMethod({
       persistent,
       ...(namespace === undefined ? {} : { namespace }),
     });
+  }),
+});
+
+export const importBrowserPasswords = DesktopIpc.makeIpcMethod({
+  channel: IpcChannels.PREVIEW_IMPORT_PASSWORDS_CHANNEL,
+  payload: DesktopPreviewImportPasswordsInputSchema,
+  result: BrowserImportResult,
+  handler: Effect.fn("desktop.ipc.preview.importBrowserPasswords")(function* (input) {
+    const passwordImport = yield* BrowserPasswordImport.BrowserPasswordImport;
+    return yield* passwordImport.importPasswords(input);
   }),
 });
 

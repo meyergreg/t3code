@@ -13074,5 +13074,9 @@
   "b223c8d071d332cf": "在没有按钮的长回复下方，向 Claude Haiku 请求三个下一步。每条新查看的回复都会将其文本发送给 Claude，并计入你的用量。",
   "6347d070971a467d": "重置推荐的下一步",
   "9e68358a0a31e252": "推荐的下一步",
-  "9e29abfe90bbce35": "cta 按钮 建议 推荐 claude haiku 费用"
+  "9e29abfe90bbce35": "cta 按钮 建议 推荐 claude haiku 费用",
+  "4f0ce4ff36d91945": "Imported {count} saved passwords from {name}",
+  "24662279c2aeafe1": "{count} could not be decrypted.",
+  "89277aebda3a8464": "Could not import saved passwords from {name}",
+  "a63e15e72389344a": "Import saved passwords from"
 }

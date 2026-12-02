@@ -160,6 +160,11 @@ describe("BrowserSession", () => {
         clearCache: vi.fn(() => Promise.resolve()),
         clearStorageData: vi.fn(() => Promise.resolve()),
         closeAllConnections: vi.fn(() => Promise.resolve()),
+        cookies: {
+          on: vi.fn(),
+          set: vi.fn(() => Promise.resolve()),
+          flushStore: vi.fn(() => Promise.resolve()),
+        },
         // Like Electron, only a `persist:` partition has storage on disk.
         storagePath:
           storage.root !== "" && partition.startsWith("persist:")
@@ -243,6 +248,7 @@ describe("BrowserSession", () => {
           setUserAgent: vi.fn((next: string) => {
             userAgent = next;
           }),
+          cookies: { on: vi.fn(), set: vi.fn(), flushStore: vi.fn() },
           webRequest: { onBeforeSendHeaders: vi.fn() },
         };
         sessions.set(partition, browserSession);

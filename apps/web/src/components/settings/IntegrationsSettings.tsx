@@ -1338,6 +1338,40 @@ function BrowserProfilesSetting({ disabled }: { readonly disabled: boolean }) {
       source.unavailable !== "notInstalled" && source.unavailable !== "unsupportedPlatform",
   );
 
+  // Firefox-family and Safari keep logins in formats the passwords importer does not read.
+  const passwordSources = importableSources.filter(
+    (source) =>
+      source.unavailable === undefined &&
+      source.id !== "firefox" &&
+      source.id !== "zen" &&
+      source.id !== "safari",
+  );
+
+  const importPasswords = (source: BrowserImportSource, sourceProfileDirectory: string) => {
+    if (!previewBridge) return;
+    void previewBridge
+      .importBrowserPasswords({ sourceId: source.id, sourceProfileDirectory })
+      .then((result) => {
+        toastManager.add({
+          type: "success",
+          title: gt("Imported {count} saved passwords from {name}", {
+            count: result.imported,
+            name: source.name,
+          }),
+          ...(result.skipped > 0
+            ? { description: gt("{count} could not be decrypted.", { count: result.skipped }) }
+            : {}),
+        });
+      })
+      .catch((cause: unknown) => {
+        toastManager.add({
+          type: "error",
+          title: gt("Could not import saved passwords from {name}", { name: source.name }),
+          description: String((cause as { message?: unknown } | undefined)?.message ?? ""),
+        });
+      });
+  };
+
   const loadSources = () => {
     if (!previewBridge) return;
     void previewBridge
@@ -1464,6 +1498,28 @@ function BrowserProfilesSetting({ disabled }: { readonly disabled: boolean }) {
                 </>
               )}
             </MenuGroup>
+            {cookieImportDenial === undefined && passwordSources.length > 0 ? (
+              <>
+                <MenuSeparator />
+                <MenuGroup>
+                  <MenuGroupLabel>
+                    <T>Import saved passwords from</T>
+                  </MenuGroupLabel>
+                  {passwordSources.flatMap((source) =>
+                    source.profiles.map((profile) => (
+                      <MenuItem
+                        key={`${source.id}:${profile.directory}`}
+                        onClick={() => importPasswords(source, profile.directory)}
+                      >
+                        {source.profiles.length > 1
+                          ? `${source.name} · ${profile.name}`
+                          : source.name}
+                      </MenuItem>
+                    )),
+                  )}
+                </MenuGroup>
+              </>
+            ) : null}
           </MenuPopup>
         </Menu>
       }

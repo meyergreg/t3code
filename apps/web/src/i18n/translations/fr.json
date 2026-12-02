@@ -13060,5 +13060,9 @@
   "b223c8d071d332cf": "Sous une longue réponse sans boutons, demander trois prochaines étapes à Claude Haiku. Chaque nouvelle réponse affichée envoie son texte à Claude et compte dans votre utilisation.",
   "6347d070971a467d": "Réinitialiser les prochaines étapes recommandées",
   "9e68358a0a31e252": "Prochaines étapes recommandées",
-  "9e29abfe90bbce35": "cta boutons recommandations suggestions claude haiku coût"
+  "9e29abfe90bbce35": "cta boutons recommandations suggestions claude haiku coût",
+  "4f0ce4ff36d91945": "{count} mots de passe enregistrés importés depuis {name}",
+  "24662279c2aeafe1": "{count} n’ont pas pu être déchiffrés.",
+  "89277aebda3a8464": "Impossible d’importer les mots de passe enregistrés depuis {name}",
+  "a63e15e72389344a": "Importer les mots de passe enregistrés depuis"
 }

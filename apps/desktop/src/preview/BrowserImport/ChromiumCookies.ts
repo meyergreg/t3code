@@ -266,6 +266,25 @@ export interface ChromiumCookieSource {
   readonly platform: NodeJS.Platform;
 }
 
+/** The decryption keys for a Chromium profile, shared by the cookie and password readers. */
+export const resolveSourceKeys = (
+  source: ChromiumCookieSource,
+): Effect.Effect<
+  ChromiumKeyMaterial,
+  ChromiumKeyError,
+  FileSystem.FileSystem | ChildProcessSpawner.ChildProcessSpawner
+> =>
+  source.platform === "win32" && source.windowsLocalStatePath
+    ? readWindowsKey(source.windowsLocalStatePath).pipe(
+        Effect.map((gcmV10): ChromiumKeyMaterial => ({ gcmV10 })),
+      )
+    : resolveChromiumKeys({
+        platform: source.platform,
+        keychainService: source.keychainService,
+        keychainAccount: source.keychainAccount,
+        linuxSecretApplication: source.linuxSecretApplication,
+      });
+
 export const readChromiumCookies = Effect.fn("ChromiumCookies.readChromiumCookies")(function* (
   source: ChromiumCookieSource,
 ): Effect.fn.Return<
@@ -273,16 +292,7 @@ export const readChromiumCookies = Effect.fn("ChromiumCookies.readChromiumCookie
   ChromiumCookieReadError,
   FileSystem.FileSystem | Path.Path | Scope.Scope | ChildProcessSpawner.ChildProcessSpawner
 > {
-  const keys = yield* (
-    source.platform === "win32" && source.windowsLocalStatePath
-      ? readWindowsKey(source.windowsLocalStatePath).pipe(Effect.map((gcmV10) => ({ gcmV10 })))
-      : resolveChromiumKeys({
-          platform: source.platform,
-          keychainService: source.keychainService,
-          keychainAccount: source.keychainAccount,
-          linuxSecretApplication: source.linuxSecretApplication,
-        })
-  ).pipe(
+  const keys = yield* resolveSourceKeys(source).pipe(
     Effect.mapError(
       (cause: ChromiumKeyError) =>
         new ChromiumCookieReadError({
