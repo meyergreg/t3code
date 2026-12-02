@@ -3,6 +3,13 @@ import type { SnoozePreset } from "@t3tools/client-runtime/state/thread-settled"
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";
+import {
+  isThreadColorId,
+  THREAD_COLOR_IDS,
+  THREAD_COLORS,
+  threadColorSwatch,
+  type ThreadColorId,
+} from "../threadColors";
 
 export type ThreadActionMenuId =
   | "find"
@@ -23,6 +30,9 @@ export type ThreadActionMenuId =
   | "rename"
   | "regenerate-title"
   | "mark-unread"
+  | "color"
+  | "color:none"
+  | `color:${ThreadColorId}`
   | "share-guest"
   | "move-workspace"
   | "continue-elsewhere"
@@ -108,6 +118,8 @@ export interface ThreadActionMenuState {
     readonly isActive: boolean;
   } | null;
   readonly isPinned: boolean;
+  /** This client's sidebar tint for the thread. */
+  readonly color?: ThreadColorId | null;
   readonly isSettled: boolean;
   readonly autoSettleEnabled: boolean;
   readonly isSnoozed: boolean;
@@ -136,6 +148,7 @@ export interface ThreadActionMenuState {
 
 /** Local navigation, read markers, and copying remain available to read-only clients. */
 export function threadActionRequiresOperate(action: ThreadActionMenuId): boolean {
+  if (action === "color" || action.startsWith("color:")) return false;
   return ![
     "find",
     "new-thread-on-branch",
@@ -251,6 +264,27 @@ export function buildThreadActionMenuItems(
     ...(state.hasCompletedRun && !state.isRunning
       ? [{ id: "mark-unread" as const, label: resolve(msg("Mark unread")), icon: "mail-open" }]
       : []),
+    {
+      id: "color",
+      label: resolve(msg("Color")),
+      icon: "palette",
+      children: [
+        {
+          id: "color:none" as const,
+          label: resolve(msg({ context: "thread color none" })`None`),
+          checked: (state.color ?? null) === null,
+        },
+        ...THREAD_COLOR_IDS.map((color) => {
+          const swatch = threadColorSwatch(color);
+          return {
+            id: `color:${color}` as const,
+            label: resolve(THREAD_COLORS[color].label),
+            checked: state.color === color,
+            ...(swatch === undefined ? {} : { iconImage: swatch }),
+          };
+        }),
+      ],
+    },
     ...(state.canShareWithGuest
       ? [{ id: "share-guest" as const, label: resolve(msg("Share with guest")), icon: "user-plus" }]
       : []),
@@ -374,4 +408,11 @@ export function buildThreadActionMenuItems(
             }
           : item,
       );
+}
+
+/** The color a `color:*` menu id picks; null clears it, undefined is not a color id. */
+export function threadColorFromAction(action: string): ThreadColorId | null | undefined {
+  if (action === "color:none") return null;
+  const color = action.startsWith("color:") ? action.slice("color:".length) : undefined;
+  return isThreadColorId(color) ? color : undefined;
 }

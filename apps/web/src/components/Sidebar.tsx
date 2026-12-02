@@ -183,6 +183,7 @@ import { ProjectRowActions } from "./ProjectComboboxRow";
 import {
   buildDraftActionMenuItems,
   buildThreadActionMenuItems,
+  threadColorFromAction,
   canMarkLatestRunUnread,
   isThreadTriageAction,
   threadActionRequiresOperate,
@@ -2789,6 +2790,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                     }
                   : null,
               isPinned,
+              color: useUiStateStore.getState().threadColorById[threadKey] ?? null,
               isSettled,
               autoSettleEnabled: thread.autoSettleDisabledAt == null,
               isSnoozed,
@@ -2827,6 +2829,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           !checkThreadOperations([thread], isThreadTriageAction(clicked.value))
         )
           return;
+        const pickedColor = threadColorFromAction(clicked.value);
+        if (pickedColor !== undefined) {
+          useUiStateStore.getState().setThreadColor(threadKey, pickedColor);
+          return;
+        }
         if (clicked.value?.startsWith("snooze:")) {
           const preset =
             clicked.value === "snooze:custom"

@@ -12,6 +12,7 @@ import {
   reorderProjects,
   resolveProjectExpanded,
   setProjectExpanded,
+  setThreadColor,
   type UiState,
 } from "./uiStateStore";
 
@@ -21,6 +22,7 @@ function makeUiState(overrides: Partial<UiState> = {}): UiState {
     projectOrder: [],
     sidebarProjectScopeKeys: [],
     threadLastVisitedAtById: {},
+    threadColorById: {},
     defaultAdvertisedEndpointKey: null,
     pullRequestMergeMethod: "merge",
     ...overrides,
@@ -28,6 +30,20 @@ function makeUiState(overrides: Partial<UiState> = {}): UiState {
 }
 
 describe("uiStateStore pure functions", () => {
+  it("sets, replaces and clears a thread color, and drops unknown colors on load", () => {
+    const red = setThreadColor(makeUiState(), "env:thread-1", "red");
+    expect(red.threadColorById).toEqual({ "env:thread-1": "red" });
+    expect(setThreadColor(red, "env:thread-1", "red")).toBe(red);
+    expect(setThreadColor(red, "env:thread-1", "blue").threadColorById).toEqual({
+      "env:thread-1": "blue",
+    });
+    expect(setThreadColor(red, "env:thread-1", null).threadColorById).toEqual({});
+    expect(
+      parsePersistedState({ threadColorById: { a: "green", b: "teal", "": "red" } })
+        .threadColorById,
+    ).toEqual({ a: "green" });
+  });
+
   it("stores server timestamps without moving visit state backwards", () => {
     const threadId = ThreadId.make("thread-1");
     const initialState = makeUiState();
@@ -116,6 +132,7 @@ describe("parsePersistedState", () => {
       threadLastVisitedAtById: {
         "environment:thread-1": "2026-02-25T12:35:00.000Z",
       },
+      threadColorById: {},
       defaultAdvertisedEndpointKey: "desktop-core:lan:http",
       sidebarProjectScopeKeys: [],
       pullRequestMergeMethod: "merge",
@@ -186,6 +203,7 @@ describe("uiStateStore persistence", () => {
       threadLastVisitedAtById: {
         "environment:thread-1": "2026-02-25T12:35:00.000Z",
       },
+      threadColorById: {},
       defaultAdvertisedEndpointKey: "desktop-core:lan:http",
     });
 
@@ -202,6 +220,7 @@ describe("uiStateStore persistence", () => {
       threadLastVisitedAtById: {
         "environment:thread-1": "2026-02-25T12:35:00.000Z",
       },
+      threadColorById: {},
       defaultAdvertisedEndpointKey: "desktop-core:lan:http",
       sidebarProjectScopeKeys: [],
       sidebarProjectScopeKey: null,
